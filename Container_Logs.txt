@@ -5,6 +5,13 @@
 ###   2) /test-axios-with-proxy     (Axios, env vars set, WITH HttpsProxyAgent wiring)
 ### Only the second call is expected to create a tunnel to httpbin.org:443.
 
+
+################################################################################
+### SECTION 1: General Sidecar Activity (NO httpbin.org tunnels)
+### This represents the time period when /test-axios-without-proxy was called
+### Notice: NO tunnel establishment to httpbin.org - Axios ignored env vars!
+################################################################################
+
 2025-11-18T16:35:27 [failure-flags-sidecar] [debug] The cache is warm
 2025-11-18T16:35:27 [failure-flags-sidecar] [debug] Loop duration: 23.553µs
 2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
@@ -499,6 +506,16 @@
 2025-11-18T16:48:13 [failure-flags-sidecar] [debug] Loop duration: 34.433µs
 2025-11-18T16:48:14 [failure-flags-sidecar] [debug] The cache is warm
 2025-11-18T16:48:14 [failure-flags-sidecar] [debug] Loop duration: 31.632µs
+
+
+################################################################################
+### SECTION 2: AXIOS WITH PROXY - TUNNEL ESTABLISHED!
+### This is /test-axios-with-proxy (Axios WITH HttpsProxyAgent code wiring)
+### Look for: 'Establishing tunnel to httpbin.org:443'
+###           'Tunnel established'
+###           'Published observations: 1'
+################################################################################
+
 2025-11-18T16:48:22 [failure-flags-sidecar] [https-dependency-proxy] The request is not for proxy action or for non-HTTP URL, URL: https://httpbin.org/get, method: GET
 2025-11-18T16:48:22 [failure-flags-sidecar] [https-dependency-proxy] [debug] [d3152d71-b2ab-4cb7-b5bc-7c1d9ba447b6] Establishing tunnel to httpbin.org:443
 2025-11-18T16:48:22 [failure-flags-sidecar] [trace] Experiment lookup, name: dependency-httpbin.org, result: false, time: 144ns
@@ -538,6 +555,13 @@
 2025-11-18T16:48:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 982736, StackInuse: 688128
 2025-11-18T16:48:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 1205312, StackInuse: 753664
 2025-11-18T16:48:43 [failure-flags-sidecar] [debug] The cache is warm
+
+
+################################################################################
+### SECTION 3: Post-Test Activity
+### Back to normal sidecar polling and cache warming
+################################################################################
+
 2025-11-18T16:48:43 [failure-flags-sidecar] [debug] Loop duration: 24.881µs
 2025-11-18T16:48:45 [failure-flags-sidecar] [debug] The cache is warm
 2025-11-18T16:48:45 [failure-flags-sidecar] [debug] Loop duration: 33.438µs

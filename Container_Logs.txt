@@ -1,0 +1,611 @@
+### NOTE: Captured from ECS Gremlin Failure Flags sidecar
+### Context: Axios proxy experiment on ff-ecs-service-testing
+### Tests run just before this capture:
+###   1) /test-axios-without-proxy  (Axios, env vars set, NO code-level proxy wiring)
+###   2) /test-axios-with-proxy     (Axios, env vars set, WITH HttpsProxyAgent wiring)
+### Only the second call is expected to create a tunnel to httpbin.org:443.
+
+2025-11-18T16:35:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:35:27 [failure-flags-sidecar] [debug] Loop duration: 23.553µs
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:35:28 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 65.373266ms
+2025-11-18T16:35:28 [failure-flags-sidecar] [debug] Loop duration: 66.546513ms
+2025-11-18T16:35:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967424, StackInuse: 688128
+2025-11-18T16:35:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 965824, StackInuse: 720896
+2025-11-18T16:35:42 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:35:42 [failure-flags-sidecar] [debug] Loop duration: 25.648µs
+2025-11-18T16:35:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:35:43 [failure-flags-sidecar] [debug] Loop duration: 27.838µs
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:35:57 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 60.942538ms
+2025-11-18T16:35:57 [failure-flags-sidecar] [debug] Loop duration: 62.219443ms
+2025-11-18T16:35:58 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:35:58 [failure-flags-sidecar] [debug] Loop duration: 21.783µs
+2025-11-18T16:36:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 966208, StackInuse: 655360
+2025-11-18T16:36:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967384, StackInuse: 720896
+2025-11-18T16:36:12 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:36:12 [failure-flags-sidecar] [debug] Loop duration: 39.516µs
+2025-11-18T16:36:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:36:13 [failure-flags-sidecar] [debug] Loop duration: 24.345µs
+2025-11-18T16:36:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:36:27 [failure-flags-sidecar] [debug] Loop duration: 28.088µs
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:36:28 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 81.24688ms
+2025-11-18T16:36:28 [failure-flags-sidecar] [debug] Loop duration: 82.67419ms
+2025-11-18T16:36:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967768, StackInuse: 655360
+2025-11-18T16:36:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 965520, StackInuse: 720896
+2025-11-18T16:36:42 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:36:42 [failure-flags-sidecar] [debug] Loop duration: 32.379µs
+2025-11-18T16:36:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:36:43 [failure-flags-sidecar] [debug] Loop duration: 28.958µs
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:36:57 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 71.175795ms
+2025-11-18T16:36:57 [failure-flags-sidecar] [debug] Loop duration: 72.470667ms
+2025-11-18T16:36:58 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:36:58 [failure-flags-sidecar] [debug] Loop duration: 27.855µs
+2025-11-18T16:37:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 966072, StackInuse: 688128
+2025-11-18T16:37:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967080, StackInuse: 720896
+2025-11-18T16:37:12 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:37:12 [failure-flags-sidecar] [debug] Loop duration: 29.485µs
+2025-11-18T16:37:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:37:13 [failure-flags-sidecar] [debug] Loop duration: 27.5µs
+2025-11-18T16:37:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:37:27 [failure-flags-sidecar] [debug] Loop duration: 30.194µs
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:37:28 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:37:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 60.419521ms
+2025-11-18T16:37:29 [failure-flags-sidecar] [debug] Loop duration: 61.565077ms
+2025-11-18T16:37:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967632, StackInuse: 688128
+2025-11-18T16:37:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 965832, StackInuse: 753664
+2025-11-18T16:37:42 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:37:42 [failure-flags-sidecar] [debug] Loop duration: 38.377µs
+2025-11-18T16:37:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:37:44 [failure-flags-sidecar] [debug] Loop duration: 30.764µs
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:37:57 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 58.973446ms
+2025-11-18T16:37:57 [failure-flags-sidecar] [debug] Loop duration: 60.468078ms
+2025-11-18T16:37:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:37:59 [failure-flags-sidecar] [debug] Loop duration: 22.486µs
+2025-11-18T16:38:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 966072, StackInuse: 688128
+2025-11-18T16:38:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967392, StackInuse: 753664
+2025-11-18T16:38:12 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:38:12 [failure-flags-sidecar] [debug] Loop duration: 26.547µs
+2025-11-18T16:38:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:38:14 [failure-flags-sidecar] [debug] Loop duration: 29.849µs
+2025-11-18T16:38:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:38:27 [failure-flags-sidecar] [debug] Loop duration: 20.723µs
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:38:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 64.836143ms
+2025-11-18T16:38:29 [failure-flags-sidecar] [debug] Loop duration: 66.283711ms
+2025-11-18T16:38:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967632, StackInuse: 688128
+2025-11-18T16:38:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967320, StackInuse: 753664
+2025-11-18T16:38:42 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:38:42 [failure-flags-sidecar] [debug] Loop duration: 27.191µs
+2025-11-18T16:38:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:38:44 [failure-flags-sidecar] [debug] Loop duration: 29.625µs
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:38:57 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 66.152505ms
+2025-11-18T16:38:57 [failure-flags-sidecar] [debug] Loop duration: 67.258689ms
+2025-11-18T16:38:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:38:59 [failure-flags-sidecar] [debug] Loop duration: 28.812µs
+2025-11-18T16:39:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 966128, StackInuse: 688128
+2025-11-18T16:39:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968880, StackInuse: 753664
+2025-11-18T16:39:12 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:39:12 [failure-flags-sidecar] [debug] Loop duration: 27.608µs
+2025-11-18T16:39:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:39:14 [failure-flags-sidecar] [debug] Loop duration: 33.678µs
+2025-11-18T16:39:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:39:27 [failure-flags-sidecar] [debug] Loop duration: 24.377µs
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:39:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 62.811342ms
+2025-11-18T16:39:29 [failure-flags-sidecar] [debug] Loop duration: 64.035229ms
+2025-11-18T16:39:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967688, StackInuse: 688128
+2025-11-18T16:39:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967320, StackInuse: 753664
+2025-11-18T16:39:42 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:39:42 [failure-flags-sidecar] [debug] Loop duration: 25.701µs
+2025-11-18T16:39:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:39:44 [failure-flags-sidecar] [debug] Loop duration: 30.815µs
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:39:57 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 61.674321ms
+2025-11-18T16:39:57 [failure-flags-sidecar] [debug] Loop duration: 62.826905ms
+2025-11-18T16:39:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:39:59 [failure-flags-sidecar] [debug] Loop duration: 25.597µs
+2025-11-18T16:40:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 968688, StackInuse: 688128
+2025-11-18T16:40:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968880, StackInuse: 753664
+2025-11-18T16:40:12 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:40:12 [failure-flags-sidecar] [debug] Loop duration: 24.488µs
+2025-11-18T16:40:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:40:14 [failure-flags-sidecar] [debug] Loop duration: 30.346µs
+2025-11-18T16:40:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:40:27 [failure-flags-sidecar] [debug] Loop duration: 20.933µs
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:40:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 68.574484ms
+2025-11-18T16:40:29 [failure-flags-sidecar] [debug] Loop duration: 69.715121ms
+2025-11-18T16:40:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 970248, StackInuse: 688128
+2025-11-18T16:40:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 965520, StackInuse: 720896
+2025-11-18T16:40:42 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:40:42 [failure-flags-sidecar] [debug] Loop duration: 25.988µs
+2025-11-18T16:40:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:40:44 [failure-flags-sidecar] [debug] Loop duration: 28.866µs
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:40:57 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 63.078257ms
+2025-11-18T16:40:57 [failure-flags-sidecar] [debug] Loop duration: 64.169698ms
+2025-11-18T16:40:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:40:59 [failure-flags-sidecar] [debug] Loop duration: 22.419µs
+2025-11-18T16:41:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 968384, StackInuse: 688128
+2025-11-18T16:41:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967080, StackInuse: 720896
+2025-11-18T16:41:12 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:41:12 [failure-flags-sidecar] [debug] Loop duration: 28.617µs
+2025-11-18T16:41:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:41:14 [failure-flags-sidecar] [debug] Loop duration: 29.518µs
+2025-11-18T16:41:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:41:27 [failure-flags-sidecar] [debug] Loop duration: 34.035µs
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:41:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 60.035251ms
+2025-11-18T16:41:29 [failure-flags-sidecar] [debug] Loop duration: 61.21117ms
+2025-11-18T16:41:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 969944, StackInuse: 688128
+2025-11-18T16:41:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 966568, StackInuse: 753664
+2025-11-18T16:41:42 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:41:42 [failure-flags-sidecar] [debug] Loop duration: 47.88µs
+2025-11-18T16:41:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:41:44 [failure-flags-sidecar] [debug] Loop duration: 26.623µs
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:41:57 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 61.855355ms
+2025-11-18T16:41:57 [failure-flags-sidecar] [debug] Loop duration: 63.046227ms
+2025-11-18T16:41:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:41:59 [failure-flags-sidecar] [debug] Loop duration: 21.679µs
+2025-11-18T16:42:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 966328, StackInuse: 688128
+2025-11-18T16:42:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968128, StackInuse: 753664
+2025-11-18T16:42:12 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:42:12 [failure-flags-sidecar] [debug] Loop duration: 33.449µs
+2025-11-18T16:42:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:42:14 [failure-flags-sidecar] [debug] Loop duration: 31.907µs
+2025-11-18T16:42:27 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:42:27 [failure-flags-sidecar] [debug] Loop duration: 84.577µs
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:42:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 62.362492ms
+2025-11-18T16:42:29 [failure-flags-sidecar] [debug] Loop duration: 63.897745ms
+2025-11-18T16:42:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967888, StackInuse: 688128
+2025-11-18T16:42:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967448, StackInuse: 720896
+2025-11-18T16:42:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:42:43 [failure-flags-sidecar] [debug] Loop duration: 27.789µs
+2025-11-18T16:42:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:42:44 [failure-flags-sidecar] [debug] Loop duration: 26.247µs
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:42:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 66.63932ms
+2025-11-18T16:42:58 [failure-flags-sidecar] [debug] Loop duration: 67.972305ms
+2025-11-18T16:42:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:42:59 [failure-flags-sidecar] [debug] Loop duration: 23.423µs
+2025-11-18T16:43:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 966112, StackInuse: 688128
+2025-11-18T16:43:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 969008, StackInuse: 720896
+2025-11-18T16:43:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:43:13 [failure-flags-sidecar] [debug] Loop duration: 29.694µs
+2025-11-18T16:43:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:43:14 [failure-flags-sidecar] [debug] Loop duration: 27.378µs
+2025-11-18T16:43:28 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:43:28 [failure-flags-sidecar] [debug] Loop duration: 48.701µs
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:43:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 61.21324ms
+2025-11-18T16:43:29 [failure-flags-sidecar] [debug] Loop duration: 62.78368ms
+2025-11-18T16:43:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967672, StackInuse: 688128
+2025-11-18T16:43:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967320, StackInuse: 753664
+2025-11-18T16:43:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:43:43 [failure-flags-sidecar] [debug] Loop duration: 24.763µs
+2025-11-18T16:43:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:43:44 [failure-flags-sidecar] [debug] Loop duration: 79.817µs
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:43:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 64.92052ms
+2025-11-18T16:43:58 [failure-flags-sidecar] [debug] Loop duration: 66.073622ms
+2025-11-18T16:43:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:43:59 [failure-flags-sidecar] [debug] Loop duration: 25.024µs
+2025-11-18T16:44:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 968384, StackInuse: 688128
+2025-11-18T16:44:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968880, StackInuse: 753664
+2025-11-18T16:44:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:44:13 [failure-flags-sidecar] [debug] Loop duration: 38.568µs
+2025-11-18T16:44:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:44:14 [failure-flags-sidecar] [debug] Loop duration: 32.111µs
+2025-11-18T16:44:28 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:44:28 [failure-flags-sidecar] [debug] Loop duration: 22.482µs
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:44:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 82.544092ms
+2025-11-18T16:44:29 [failure-flags-sidecar] [debug] Loop duration: 84.885766ms
+2025-11-18T16:44:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 969944, StackInuse: 688128
+2025-11-18T16:44:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967336, StackInuse: 720896
+2025-11-18T16:44:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:44:43 [failure-flags-sidecar] [debug] Loop duration: 26.944µs
+2025-11-18T16:44:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:44:44 [failure-flags-sidecar] [debug] Loop duration: 25.445µs
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:44:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 71.755989ms
+2025-11-18T16:44:58 [failure-flags-sidecar] [debug] Loop duration: 73.003777ms
+2025-11-18T16:44:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:44:59 [failure-flags-sidecar] [debug] Loop duration: 247.637µs
+2025-11-18T16:45:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 968384, StackInuse: 688128
+2025-11-18T16:45:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968896, StackInuse: 720896
+2025-11-18T16:45:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:45:13 [failure-flags-sidecar] [debug] Loop duration: 31.262µs
+2025-11-18T16:45:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:45:14 [failure-flags-sidecar] [debug] Loop duration: 26.55µs
+2025-11-18T16:45:28 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:45:28 [failure-flags-sidecar] [debug] Loop duration: 20.921µs
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:45:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 64.40726ms
+2025-11-18T16:45:29 [failure-flags-sidecar] [debug] Loop duration: 66.286846ms
+2025-11-18T16:45:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 969944, StackInuse: 688128
+2025-11-18T16:45:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967320, StackInuse: 720896
+2025-11-18T16:45:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:45:43 [failure-flags-sidecar] [debug] Loop duration: 24.454µs
+2025-11-18T16:45:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:45:44 [failure-flags-sidecar] [debug] Loop duration: 27.611µs
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:45:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 69.445294ms
+2025-11-18T16:45:58 [failure-flags-sidecar] [debug] Loop duration: 70.594592ms
+2025-11-18T16:45:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:45:59 [failure-flags-sidecar] [debug] Loop duration: 31.505µs
+2025-11-18T16:46:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967600, StackInuse: 688128
+2025-11-18T16:46:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968880, StackInuse: 720896
+2025-11-18T16:46:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:46:13 [failure-flags-sidecar] [debug] Loop duration: 23.905µs
+2025-11-18T16:46:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:46:14 [failure-flags-sidecar] [debug] Loop duration: 30.679µs
+2025-11-18T16:46:28 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:46:28 [failure-flags-sidecar] [debug] Loop duration: 21.945µs
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:46:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 62.900349ms
+2025-11-18T16:46:29 [failure-flags-sidecar] [debug] Loop duration: 64.079202ms
+2025-11-18T16:46:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 969160, StackInuse: 688128
+2025-11-18T16:46:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967336, StackInuse: 720896
+2025-11-18T16:46:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:46:43 [failure-flags-sidecar] [debug] Loop duration: 28.643µs
+2025-11-18T16:46:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:46:44 [failure-flags-sidecar] [debug] Loop duration: 29.48µs
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:46:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 75.714257ms
+2025-11-18T16:46:58 [failure-flags-sidecar] [debug] Loop duration: 76.925662ms
+2025-11-18T16:46:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:46:59 [failure-flags-sidecar] [debug] Loop duration: 28.203µs
+2025-11-18T16:47:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 967280, StackInuse: 688128
+2025-11-18T16:47:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968880, StackInuse: 720896
+2025-11-18T16:47:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:47:13 [failure-flags-sidecar] [debug] Loop duration: 25.635µs
+2025-11-18T16:47:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:47:14 [failure-flags-sidecar] [debug] Loop duration: 32.255µs
+2025-11-18T16:47:28 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:47:28 [failure-flags-sidecar] [debug] Loop duration: 24.815µs
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:47:29 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 64.745732ms
+2025-11-18T16:47:29 [failure-flags-sidecar] [debug] Loop duration: 66.122555ms
+2025-11-18T16:47:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 968840, StackInuse: 688128
+2025-11-18T16:47:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 967320, StackInuse: 720896
+2025-11-18T16:47:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:47:43 [failure-flags-sidecar] [debug] Loop duration: 24.573µs
+2025-11-18T16:47:44 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:47:44 [failure-flags-sidecar] [debug] Loop duration: 28.856µs
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:47:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 65.758886ms
+2025-11-18T16:47:58 [failure-flags-sidecar] [debug] Loop duration: 67.354276ms
+2025-11-18T16:47:59 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:47:59 [failure-flags-sidecar] [debug] Loop duration: 31.618µs
+2025-11-18T16:48:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 964968, StackInuse: 688128
+2025-11-18T16:48:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 968880, StackInuse: 720896
+2025-11-18T16:48:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:48:13 [failure-flags-sidecar] [debug] Loop duration: 34.433µs
+2025-11-18T16:48:14 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:48:14 [failure-flags-sidecar] [debug] Loop duration: 31.632µs
+2025-11-18T16:48:22 [failure-flags-sidecar] [https-dependency-proxy] The request is not for proxy action or for non-HTTP URL, URL: https://httpbin.org/get, method: GET
+2025-11-18T16:48:22 [failure-flags-sidecar] [https-dependency-proxy] [debug] [d3152d71-b2ab-4cb7-b5bc-7c1d9ba447b6] Establishing tunnel to httpbin.org:443
+2025-11-18T16:48:22 [failure-flags-sidecar] [trace] Experiment lookup, name: dependency-httpbin.org, result: false, time: 144ns
+2025-11-18T16:48:22 [failure-flags-sidecar] [https-dependency-proxy] [debug] [d3152d71-b2ab-4cb7-b5bc-7c1d9ba447b6] Tunnel established: 127.0.0.1:39850 <-> httpbin.org:443
+2025-11-18T16:48:23 [failure-flags-sidecar] [trace] Experiment lookup, name: dependency-httpbin.org, result: false, time: 63ns
+2025-11-18T16:48:24 [failure-flags-sidecar] [trace] Experiment lookup, name: dependency-httpbin.org, result: false, time: 86ns
+2025-11-18T16:48:25 [failure-flags-sidecar] [trace] Experiment lookup, name: dependency-httpbin.org, result: false, time: 72ns
+2025-11-18T16:48:26 [failure-flags-sidecar] [trace] Experiment lookup, name: dependency-httpbin.org, result: false, time: 68ns
+2025-11-18T16:48:26 [failure-flags-sidecar] [https-dependency-proxy] [debug] [d3152d71-b2ab-4cb7-b5bc-7c1d9ba447b6] Client pump shutdown
+2025-11-18T16:48:26 [failure-flags-sidecar] [https-dependency-proxy] [debug] [d3152d71-b2ab-4cb7-b5bc-7c1d9ba447b6] Server pump shutdown
+2025-11-18T16:48:26 [failure-flags-sidecar] [https-dependency-proxy] [debug] [d3152d71-b2ab-4cb7-b5bc-7c1d9ba447b6] Tunnel is closed
+2025-11-18T16:48:26 [failure-flags-sidecar] [https-dependency-proxy] [debug] [d3152d71-b2ab-4cb7-b5bc-7c1d9ba447b6] Shutting down the tunnel for httpbin.org:443
+2025-11-18T16:48:28 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:48:28 [failure-flags-sidecar] [debug] Loop duration: 30.639µs
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0001b4008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:48:29 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 65.27527ms
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] TLSHandshakeStart
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] GotConn: {Conn:0xc0001b4388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] WroteHeaders
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] WroteRequest: {Err:<nil>}
+2025-11-18T16:48:30 [failure-flags-sidecar] [trace] [publish-flags] GotFirstResponseByte, total request duration: 53.199372ms
+2025-11-18T16:48:30 [failure-flags-sidecar] [debug] Published observations: 1
+2025-11-18T16:48:30 [failure-flags-sidecar] [debug] Loop duration: 121.235305ms
+2025-11-18T16:48:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 982736, StackInuse: 688128
+2025-11-18T16:48:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 1205312, StackInuse: 753664
+2025-11-18T16:48:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:48:43 [failure-flags-sidecar] [debug] Loop duration: 24.881µs
+2025-11-18T16:48:45 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:48:45 [failure-flags-sidecar] [debug] Loop duration: 33.438µs
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:48:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 61.639122ms
+2025-11-18T16:48:58 [failure-flags-sidecar] [debug] Loop duration: 62.898418ms
+2025-11-18T16:49:00 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:49:00 [failure-flags-sidecar] [debug] Loop duration: 61.298µs
+2025-11-18T16:49:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 980152, StackInuse: 688128
+2025-11-18T16:49:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 1206872, StackInuse: 753664
+2025-11-18T16:49:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:49:13 [failure-flags-sidecar] [debug] Loop duration: 40.81µs
+2025-11-18T16:49:15 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:49:15 [failure-flags-sidecar] [debug] Loop duration: 28.192µs
+2025-11-18T16:49:28 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:49:28 [failure-flags-sidecar] [debug] Loop duration: 23.612µs
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:75.2.112.174 Zone:} {IP:99.83.220.149 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 75.2.112.174:443
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 75.2.112.174:443, err: <nil>
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc0000fc008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 60.35874ms
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] TLSHandshakeStart
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc00001a008 0xc00001a608 0xc000246c08] VerifiedChains:[[0xc00001a008 0xc00001a608 0xc00025c008] [0xc00001a008 0xc00001a608 0xc000246c08 0xc00025c608]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] GotConn: {Conn:0xc000150008 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] WroteHeaders
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] WroteRequest: {Err:<nil>}
+2025-11-18T16:49:30 [failure-flags-sidecar] [trace] [publish-flags] GotFirstResponseByte, total request duration: 52.555682ms
+2025-11-18T16:49:30 [failure-flags-sidecar] [debug] Published observations: 1
+2025-11-18T16:49:30 [failure-flags-sidecar] [debug] Loop duration: 114.493758ms
+2025-11-18T16:49:35 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 981712, StackInuse: 688128
+2025-11-18T16:49:36 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 1136592, StackInuse: 753664
+2025-11-18T16:49:43 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:49:43 [failure-flags-sidecar] [debug] Loop duration: 25.747µs
+2025-11-18T16:49:45 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:49:45 [failure-flags-sidecar] [debug] Loop duration: 69.931µs
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] DNSStart: {Host:api.gremlin.com}
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] DNSDone: {Addrs:[{IP:99.83.220.149 Zone:} {IP:75.2.112.174 Zone:}] Err:<nil> Coalesced:false}
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] ConnectStart: tcp, 99.83.220.149:443
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] ConnectDone, net: tcp, addr: 99.83.220.149:443, err: <nil>
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeStart
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] TLSHandshakeDone, state: {Version:772 HandshakeComplete:true DidResume:false CipherSuite:4865 NegotiatedProtocol:h2 NegotiatedProtocolIsMutual:true ServerName:api.gremlin.com PeerCertificates:[0xc000472008 0xc000472608 0xc0001fcc08] VerifiedChains:[[0xc000472008 0xc000472608 0xc0004fac08] [0xc000472008 0xc000472608 0xc0001fcc08 0xc0004fb208]] SignedCertificateTimestamps:[] OCSPResponse:[] TLSUnique:[] ECHAccepted:false ekm:0x5d6120 testingOnlyDidHRR:false testingOnlyCurveID:29}, err: <nil>
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] GotConn: {Conn:0xc000296388 Reused:false WasIdle:false IdleTime:0s}
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] WroteHeaders
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] WroteRequest: {Err:<nil>}
+2025-11-18T16:49:58 [failure-flags-sidecar] [trace] [refresh] GotFirstResponseByte, total request duration: 66.66566ms
+2025-11-18T16:49:58 [failure-flags-sidecar] [debug] Loop duration: 68.057879ms
+2025-11-18T16:50:00 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:50:00 [failure-flags-sidecar] [debug] Loop duration: 27.404µs
+2025-11-18T16:50:05 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12278800, HeapAlloc: 966312, StackInuse: 688128
+2025-11-18T16:50:06 [failure-flags-sidecar] [trace] memory stats (bytes), Sys: 12016656, HeapAlloc: 1138152, StackInuse: 753664
+2025-11-18T16:50:13 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:50:13 [failure-flags-sidecar] [debug] Loop duration: 31.382µs
+2025-11-18T16:50:15 [failure-flags-sidecar] [debug] The cache is warm
+2025-11-18T16:50:15 [failure-flags-sidecar] [debug] Loop duration: 33.085µs

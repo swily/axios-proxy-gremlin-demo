@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  sidecar:
+    image: docker.io/gremlin/failure-flags-sidecar:v2
+    environment:
+      - GREMLIN_SIDECAR_ENABLED=true
+      - GREMLIN_DEBUG=true
+      - GREMLIN_TRACE=true
+      - SERVICE_NAME=axios-proxy-demo
+      - GREMLIN_CONFIG_ARN=arn:aws:ssm:us-west-2:856940208208:parameter/gremlin/config
+      - AWS_REGION=us-west-2
+    ports:
+      - "5034:5034"
+
+  app-without-proxy:
+    build: ./app-without-proxy
+    environment:
+      - PORT=3000
+      - HTTP_PROXY=http://sidecar:5034
+      - HTTPS_PROXY=http://sidecar:5034
+    depends_on:
+      - sidecar
+    ports:
+      - "8081:3000"
+
+  app-with-proxy:
+    build: ./app-with-proxy
+    environment:
+      - PORT=3000
+      - HTTP_PROXY=http://sidecar:5034
+      - HTTPS_PROXY=http://sidecar:5034
+    depends_on:
+      - sidecar
+    ports:
+      - "8082:3000"
